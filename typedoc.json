@@ -1,0 +1,25 @@
+{
+  "visibilityFilters": {},
+  "name":"BloxdCodeTools Documentation",
+  "favicon": "addons/custom/favicon.svg",
+  "lightHighlightTheme": "light-plus",
+  "darkHighlightTheme": "dark-plus",
+  "titleLink": "https://github.com/ml76-coder/BloxdCodeTools",
+  "customFooterHtml": "<p style='font-weight:bold'>Version 0.2.0 alpha</p>",
+  "customJs": "addons/custom/customjs.js",
+  "customCss": "addons/custom/customcss.css",
+  "hideGenerator": true,
+  "navigationLinks": {
+    "Reddit":"https://www.reddit.com/user/TheRogueViking/",
+    "Discord":"https://discord.com/users/1488518110217764925",
+    "Github":"https://github.com/ml76-coder",
+    "BloxdHub":"https://bloxdhub.com/@TheRogueViking",
+  },
+  "projectDocuments": [
+    "addons/documents/welcome.md",
+    "addons/documents/gettingstarted.md",
+    "addons/documents/textengine.md",
+    "addons/documents/syncingmethods.md",
+    "addons/documents/changelog.md"
+  ]
+}
