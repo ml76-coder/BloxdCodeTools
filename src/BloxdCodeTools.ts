@@ -14,11 +14,31 @@ export class BloxdCodeError extends Error {
 
 // Initialise ranks
 const previousLobbyRanks = api.getLobbyDbValue("ranks")
-const previousPlayerRanks = JSON.parse(api.getLobbyDbValue("playerRegistry") as string)
+const previousPlayerRanks = api.getLobbyDbValue("playerRegistry")
+api.log(previousPlayerRanks)
 const previousPlayerRankswithId = {}
 
+const isPopulatedWithRanks = (ranks: string,type: string) => {
+    try {
+        const parsed = JSON.parse(ranks)
+        if (typeof parsed !== "object" || parsed === null) return false
+        if (type === "array") {
+            return Array.isArray(parsed) && parsed.length > 0
+        }
+        if (type === "object") {
+            const proto = Object.getPrototypeOf(parsed)
+            return !Array.isArray(parsed) &&
+                (proto === Object.prototype || proto === null) &&
+                Object.keys(parsed).length > 0
+        }
+        return false
+    } catch {
+        return false
+    }
+}
+
 // Warn about pre-existing dbvalues
-if (!previousLobbyRanks || previousLobbyRanks !== "{}") { 
+if (typeof previousLobbyRanks === 'string' && isPopulatedWithRanks(previousLobbyRanks,"object")) { 
     api.sendMessage(api.myId,[{str:"Warning:\nStale lobby rank data was found upon code reload.\n\
 Check the book titled 'Lobby Rank Data' that has been given to you.\n\
 You can override them using BloxdCodeTools.deleteLobbyRanks\n\
@@ -28,8 +48,8 @@ or BloxdCodeTools.mergeStaleRanks to merge the stale ranks with the current rank
 } else {
     api.setLobbyDbValue("ranks",'{}')
 }
-if (!previousPlayerRanks || previousPlayerRanks !== "[]") {
-    for (const playerId of previousPlayerRanks) {
+if (typeof previousPlayerRanks === 'string' && isPopulatedWithRanks(previousPlayerRanks,"array")) {
+    for (const playerId of JSON.parse(previousPlayerRanks as string)) {
         previousPlayerRankswithId[playerId] = api.getPlayerDbValue(playerId,"rank")
     }
     api.sendMessage(api.myId,[{str:"Warning:\nStale player rank data was found upon code reload.\n\
@@ -40,7 +60,7 @@ or BloxdCodeTools.mergeStaleRanks to merge the stale ranks with the current rank
     api.giveItem(api.myId,'Book',1,{customAttributes:{pages:[JSON.stringify(previousPlayerRankswithId),"","","","","","","","",""]},customDisplayName:"Player Rank Data"})
 } else{
     api.setLobbyDbValue("playerRegistry",'[]') // Player registry stores the ids of players that have player-specific ranks since we need to manually loop through each playerDbValue by hand
-}
+} 
 
 // Initialise caches
 
@@ -529,7 +549,7 @@ export class BloxdCodeTools {
             const ranks = JSON.parse(api.getLobbyDbValue("ranks") as string)
             api.setLobbyDbValue("ranks",JSON.stringify({...ranks,...JSON.parse(previousLobbyRanks as string)}))
         } else {
-            for (const playerId of previousPlayerRanks) {
+            for (const playerId of JSON.parse(previousPlayerRanks as string)) {
                 api.setPlayerDbValue(playerId,"rank",previousPlayerRankswithId[playerId])
             }
         }
