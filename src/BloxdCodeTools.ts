@@ -15,7 +15,6 @@ export class BloxdCodeError extends Error {
 // Initialise ranks
 const previousLobbyRanks = api.getLobbyDbValue("ranks")
 const previousPlayerRanks = api.getLobbyDbValue("playerRegistry")
-api.log(previousPlayerRanks)
 const previousPlayerRankswithId = {}
 
 const isPopulatedWithRanks = (ranks: string,type: string) => {
@@ -548,10 +547,12 @@ export class BloxdCodeTools {
         if (lower === "lobby") {
             const ranks = JSON.parse(api.getLobbyDbValue("ranks") as string)
             api.setLobbyDbValue("ranks",JSON.stringify({...ranks,...JSON.parse(previousLobbyRanks as string)}))
+            syncLobbyCache()
         } else {
             for (const playerId of JSON.parse(previousPlayerRanks as string)) {
                 api.setPlayerDbValue(playerId,"rank",previousPlayerRankswithId[playerId])
             }
+            syncPlayerCache()
         }
         api.log("Merged stale ranks")
     }
