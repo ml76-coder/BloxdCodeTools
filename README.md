@@ -10,10 +10,11 @@ Simply download the singular file BloxdCodeTools.ts and add it into your project
 
 ## What’s Included
 
-38 Class methods<br>
+39 Class methods<br>
 3 Functions for syncing the library’s internal caches<br>
 1 Custom BloxdCodeError class<br>
 (to signify errors coming solely from BloxdCodeTools)
+1 Type alias for 3D Coordinates
 
 ## Class Methods
 
