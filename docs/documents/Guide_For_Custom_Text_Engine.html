@@ -1,0 +1,116 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Guide For Custom Text Engine | BloxdCodeTools Documentation</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"/><meta name="description" content="Documentation for BloxdCodeTools Documentation"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script defer src="../assets/custom.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="https://github.com/ml76-coder/BloxdCodeTools" class="title">BloxdCodeTools Documentation</a>
+<div id="tsd-toolbar-links"><a href="https://www.reddit.com/user/TheRogueViking/">Reddit</a><a href="https://discord.com/users/1488518110217764925">Discord</a><a href="https://github.com/ml76-coder">Github</a><a href="https://bloxdhub.com/@TheRogueViking">BloxdHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">Guide For Custom Text Engine</a></li></ul></div>
+<div class="tsd-panel tsd-typography"><h1 id="guide-for-bloxdcodetools-custom-text-engine" class="tsd-anchor-link">Guide for BloxdCodeTools' Custom Text Engine<a href="#guide-for-bloxdcodetools-custom-text-engine" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<h2 id="overview" class="tsd-anchor-link">Overview<a href="#overview" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>You probably have already seen the custom text engine in BloxdCodeTools,
+which provide their API via the class methods <a href="../classes/BloxdCodeTools.BloxdCodeTools.html#parseformattedtext" class="tsd-kind-method">parseFormattedText</a> and <a href="../classes/BloxdCodeTools.BloxdCodeTools.html#parseformatting" class="tsd-kind-method">parseFormatting</a>.
+<br>Well, if you are confused, here is a brief guide on how to use BloxdCodeTools's custom
+text engine.</p>
+<h2 id="basics" class="tsd-anchor-link">Basics<a href="#basics" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><a href="http://Bloxd.io">Bloxd.io</a>'s Code API uses <a href="https://bloxd.io/docs/types#CustomTextStyling">CustomTextStyling</a> for things like changing text to a certain color. They allow text to look green, bold, etc.
+However, they are quite bulky, and require an object like <code>{str:&quot;Your Text&quot;,style:&quot;Your Style&quot;}</code>
+to display the text.
+<br>Well, my text engine enables you to perform all your styling in a <strong>single string</strong>,
+saving <strong>time and effort</strong>.
+<br>It might seem complex at first, but with sufficient practice it can really
+save development time.</p>
+<h2 id="key-syntax" class="tsd-anchor-link">Key Syntax<a href="#key-syntax" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>Engine Style</th>
+<th><a href="https://bloxd.io/docs/types#StyledText">TextStyle</a> Argument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c</td>
+<td>color</td>
+</tr>
+<tr>
+<td>fw</td>
+<td>fontWeight</td>
+</tr>
+<tr>
+<td>fsi</td>
+<td>fontSize</td>
+</tr>
+<tr>
+<td>fst</td>
+<td>fontStyle</td>
+</tr>
+<tr>
+<td>o</td>
+<td>opacity</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Section (separates text sections)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\t</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples" class="tsd-anchor-link">Examples<a href="#examples" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><strong>Input (for parseFormattedText):</strong>
+<br></p>
+<pre><code class="ts"><span class="hl-2">BloxdCodeTools</span><span class="hl-1">.</span><span class="hl-4">parseFormattedText</span><span class="hl-1">(</span><span class="hl-3">&#39;/{c:&#39;</span><span class="hl-2">green</span><span class="hl-3">&#39;|fw:bold}Translucent Green Text</span><span class="hl-7">\t</span><span class="hl-3">More text&#39;</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p><strong>Output:</strong> <code>[{&quot;str&quot;:&quot;Translucent Green Text&quot;,&quot;style&quot;:{&quot;color&quot;:&quot;green&quot;,&quot;fontWeight&quot;:&quot;bold&quot;}},&quot;More text&quot;]</code>
+<br><br><strong>Input (for parseFormatting):</strong></p>
+<pre><code class="ts"><span class="hl-2">BloxdCodeTools</span><span class="hl-1">.</span><span class="hl-4">parseFormatting</span><span class="hl-1">(</span><span class="hl-3">&quot;c:&#39;green&#39;|fw:bold&quot;</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p><strong>Output:</strong> <code>{&quot;color&quot;:&quot;green&quot;,&quot;fontWeight&quot;:&quot;bold&quot;}</code></p>
+<h2 id="notes" class="tsd-anchor-link">Notes<a href="#notes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>
+<p><a href="../classes/BloxdCodeTools.BloxdCodeTools.html#parseformattedtext" class="tsd-kind-method">parseFormattedText</a> and <a href="../classes/BloxdCodeTools.BloxdCodeTools.html#parseformatting" class="tsd-kind-method">parseFormatting</a> both allow the formatting arguments do not require <strong>inner quotations</strong>, i.e, both <code>{c:green}</code> and <code>{c:'green'}</code> will parse the correct output.</p>
+</li>
+<li>
+<p>Sadly I haven't implemented functionality for <a href="https://bloxd.io/docs/types#StyledIcon">StyledIcon</a> and the rest of the formatting styles (sorry).</p>
+</li>
+<li>
+<p>There may still be unresolved edge cases. Feel free to contact me via one of the links at the top of the page.</p>
+</li>
+</ul>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#guide-for-bloxdcodetools-custom-text-engine"><span>Guide for <wbr/>Bloxd<wbr/>Code<wbr/>Tools&#39; <wbr/>Custom <wbr/>Text <wbr/>Engine</span></a>
+<ul>
+<li><a href="#overview"><span>Overview</span></a></li>
+<li><a href="#basics"><span>Basics</span></a></li>
+<li><a href="#key-syntax"><span>Key <wbr/>Syntax</span></a></li>
+<li><a href="#examples"><span>Examples</span></a></li>
+<li><a href="#notes"><span>Notes</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://www.reddit.com/user/TheRogueViking/" class="tsd-nav-link">Reddit</a><a href="https://discord.com/users/1488518110217764925" class="tsd-nav-link">Discord</a><a href="https://github.com/ml76-coder" class="tsd-nav-link">Github</a><a href="https://bloxdhub.com/@TheRogueViking" class="tsd-nav-link">BloxdHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">BloxdCodeTools Documentation</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p><p style='font-weight:bold'>Version 0.2.0 alpha</p></p></footer>
+<div class="overlay"></div></body></html>
