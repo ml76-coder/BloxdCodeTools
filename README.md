@@ -20,7 +20,7 @@ Simply download the singular file BloxdCodeTools.ts and add it into your project
 
 Accessed via BloxdCodeTools.ClassMethod (where ClassMethod is the name of the method, e.g BloxdCodeTools.addRank)<br>
 You may read the documentation for the library either from the Typescript file itself or via my Github page:<br>
-https://ml76coder.github.io/BloxdCodeTools (highly recommended)
+https://ml76-coder.github.io/BloxdCodeTools (highly recommended)
 
 ## Functions
 
