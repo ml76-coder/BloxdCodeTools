@@ -4,6 +4,7 @@ node_modules/
 # Config
 package-lock.json
 package.json
+typedoc.json
 
 # Unused old code
 oldscripts/
