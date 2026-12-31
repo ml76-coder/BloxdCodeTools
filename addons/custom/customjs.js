@@ -45,5 +45,5 @@ document.addEventListener("DOMContentLoaded",() => {
     }
 
     const bloxdhub = navigationLinks.querySelector('a[href="https://bloxdhub.com/@TheRogueViking"]')
-    bloxdhub.innerHTML = `<img id="bloxdhublogo" src="../addons/styling/bloxdhub.png">`
+    bloxdhub.innerHTML = `<img id="bloxdhublogo" src="../addons/custom/bloxdhub.png">`
 })
