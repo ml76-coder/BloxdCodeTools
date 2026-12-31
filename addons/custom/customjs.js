@@ -43,7 +43,6 @@ document.addEventListener("DOMContentLoaded",() => {
         const linkElement = navigationLinks.querySelector(`a[href="https://${link}"]`)
         linkElement.innerHTML = `<iconify-icon icon="simple-icons:${type}"></iconify-icon>`
     }
-
     const bloxdhub = navigationLinks.querySelector('a[href="https://bloxdhub.com/@TheRogueViking"]')
-    bloxdhub.innerHTML = `<img id="bloxdhublogo" src="assets/bloxdhub.png">`
+    bloxdhub.innerHTML = `<img id="bloxdhublogo" src="https://raw.githubusercontent.com/ml76-coder/BloxdCodeTools/main/addons/custom/bloxdhub.png">`
 })
